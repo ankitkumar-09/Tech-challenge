@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.duckdb
+*.duckdb.wal
+.coverage
+htmlcov/
+.pytest_cache/
+.env
+
+# MacOS Junk
+.DS_Store
+
+# Large Model Weights
+*.pt
+yolov8n.pt
+
+# Generated Pipeline Data
+data/events/*.jsonl
+runs/

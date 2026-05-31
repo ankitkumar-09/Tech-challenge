@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Intelligence — Live Dashboard</title>
+    <meta name="description" content="Real-time retail store analytics dashboard powered by CCTV intelligence">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Store Intelligence</h1>
+                    <p class="subtitle">Live Analytics Dashboard</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+                <div class="store-selector">
+                    <select id="storeSelect">
+                        <option value="STORE_BLR_002">Brigade Bangalore</option>
+                    </select>
+                </div>
+                <div class="last-update" id="lastUpdate">—</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard">
+            <!-- Row 1: KPI Cards -->
+            <section class="kpi-row">
+                <div class="kpi-card" id="kpiVisitors">
+                    <div class="kpi-icon visitors-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-value" id="visitorCount">—</span>
+                        <span class="kpi-label">Unique Visitors</span>
+                    </div>
+                    <div class="kpi-trend" id="visitorTrend"></div>
+                </div>
+
+                <div class="kpi-card" id="kpiStaff">
+                    <div class="kpi-icon queue-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-value" id="staffCount">—</span>
+                        <span class="kpi-label">Staff Present</span>
+                    </div>
+                    <div class="kpi-trend" id="staffTrend"></div>
+                </div>
+
+                <div class="kpi-card" id="kpiConversion">
+                    <div class="kpi-icon conversion-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                            <polyline points="16 7 22 7 22 13"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-value" id="conversionRate">—</span>
+                        <span class="kpi-label">Conversion Rate</span>
+                    </div>
+                    <div class="kpi-trend" id="conversionTrend"></div>
+                </div>
+
+                <div class="kpi-card" id="kpiQueue">
+                    <div class="kpi-icon queue-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-value" id="queueDepth">—</span>
+                        <span class="kpi-label">Queue Depth</span>
+                    </div>
+                    <div class="kpi-trend" id="queueTrend"></div>
+                </div>
+
+                <div class="kpi-card" id="kpiAbandonment">
+                    <div class="kpi-icon abandon-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="kpi-content">
+                        <span class="kpi-value" id="abandonRate">—</span>
+                        <span class="kpi-label">Abandonment Rate</span>
+                    </div>
+                    <div class="kpi-trend" id="abandonTrend"></div>
+                </div>
+            </section>
+
+            <!-- Row 2: Funnel + Heatmap -->
+            <section class="viz-row">
+                <div class="card funnel-card">
+                    <div class="card-header">
+                        <h2>Conversion Funnel</h2>
+                        <span class="badge" id="funnelSessions">0 sessions</span>
+                    </div>
+                    <div class="funnel-container" id="funnelChart">
+                        <div class="funnel-stage" data-stage="entry">
+                            <div class="funnel-bar">
+                                <div class="funnel-fill" id="funnelEntry" style="width: 0%"></div>
+                            </div>
+                            <div class="funnel-info">
+                                <span class="stage-name">Entry</span>
+                                <span class="stage-count" id="funnelEntryCount">0</span>
+                            </div>
+                        </div>
+                        <div class="funnel-arrow">
+                            <span class="dropoff" id="dropoff1">—</span>
+                        </div>
+                        <div class="funnel-stage" data-stage="zone">
+                            <div class="funnel-bar">
+                                <div class="funnel-fill" id="funnelZone" style="width: 0%"></div>
+                            </div>
+                            <div class="funnel-info">
+                                <span class="stage-name">Zone Visit</span>
+                                <span class="stage-count" id="funnelZoneCount">0</span>
+                            </div>
+                        </div>
+                        <div class="funnel-arrow">
+                            <span class="dropoff" id="dropoff2">—</span>
+                        </div>
+                        <div class="funnel-stage" data-stage="billing">
+                            <div class="funnel-bar">
+                                <div class="funnel-fill" id="funnelBilling" style="width: 0%"></div>
+                            </div>
+                            <div class="funnel-info">
+                                <span class="stage-name">Billing Queue</span>
+                                <span class="stage-count" id="funnelBillingCount">0</span>
+                            </div>
+                        </div>
+                        <div class="funnel-arrow">
+                            <span class="dropoff" id="dropoff3">—</span>
+                        </div>
+                        <div class="funnel-stage" data-stage="purchase">
+                            <div class="funnel-bar">
+                                <div class="funnel-fill" id="funnelPurchase" style="width: 0%"></div>
+                            </div>
+                            <div class="funnel-info">
+                                <span class="stage-name">Purchase</span>
+                                <span class="stage-count" id="funnelPurchaseCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card heatmap-card">
+                    <div class="card-header">
+                        <h2>Zone Heatmap</h2>
+                        <span class="badge" id="heatmapConfidence">—</span>
+                    </div>
+                    <div class="heatmap-grid" id="heatmapGrid">
+                        <!-- Zones will be populated dynamically -->
+                    </div>
+                    <div class="heatmap-legend">
+                        <span class="legend-label">Low</span>
+                        <div class="legend-gradient"></div>
+                        <span class="legend-label">High</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Row 3: Anomalies + Activity Feed -->
+            <section class="viz-row">
+                <div class="card anomalies-card">
+                    <div class="card-header">
+                        <h2>Active Anomalies</h2>
+                        <span class="badge anomaly-badge" id="anomalyCount">0</span>
+                    </div>
+                    <div class="anomaly-list" id="anomalyList">
+                        <div class="empty-state">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <p>No anomalies detected</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card activity-card">
+                    <div class="card-header">
+                        <h2>Live Event Feed</h2>
+                        <span class="badge pulse" id="eventRate">0 evt/s</span>
+                    </div>
+                    <div class="event-feed" id="eventFeed">
+                        <div class="empty-state">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                                <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <p>Waiting for events...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Row 4: Dwell Time Chart -->
+            <section class="viz-row">
+                <div class="card dwell-card full-width">
+                    <div class="card-header">
+                        <h2>Average Dwell Time by Zone</h2>
+                    </div>
+                    <div class="dwell-chart" id="dwellChart">
+                        <!-- Bar chart populated dynamically -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>Store Intelligence v1.0.0</span>
+            <span>•</span>
+            <span>Apex Retail Analytics</span>
+            <span>•</span>
+            <span id="healthStatus">Checking API...</span>
+        </footer>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# API-only dependencies (for Docker - lighter image)
+fastapi[standard]>=0.110.0
+uvicorn[standard]>=0.30.0
+duckdb>=1.0.0
+pydantic>=2.0.0
+structlog>=24.0.0
+httpx>=0.27.0
+python-multipart>=0.0.9
+gunicorn>=22.0.0
+websockets>=12.0

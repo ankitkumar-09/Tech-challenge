@@ -1,0 +1,112 @@
+{
+  "stores": [
+    {
+      "store_id": "STORE_BLR_002",
+      "store_name": "Brigade_Bangalore",
+      "city": "Bangalore",
+      "open_hours": {
+        "start": "10:00",
+        "end": "22:00"
+      },
+      "zones": [
+        {
+          "zone_id": "ENTRY",
+          "zone_name": "Entry / Exit",
+          "zone_type": "threshold",
+          "cameras": ["CAM_ENTRY_01"]
+        },
+        {
+          "zone_id": "SKINCARE",
+          "zone_name": "Skincare Section",
+          "zone_type": "product",
+          "cameras": ["CAM_FLOOR_01"]
+        },
+        {
+          "zone_id": "MAKEUP",
+          "zone_name": "Makeup Section",
+          "zone_type": "product",
+          "cameras": ["CAM_FLOOR_01", "CAM_FLOOR_02"]
+        },
+        {
+          "zone_id": "HAIR_CARE",
+          "zone_name": "Hair Care Section",
+          "zone_type": "product",
+          "cameras": ["CAM_FLOOR_02"]
+        },
+        {
+          "zone_id": "BATH_BODY",
+          "zone_name": "Bath & Body Section",
+          "zone_type": "product",
+          "cameras": ["CAM_FLOOR_02"]
+        },
+        {
+          "zone_id": "PERSONAL_CARE",
+          "zone_name": "Personal Care Section",
+          "zone_type": "product",
+          "cameras": ["CAM_FLOOR_01"]
+        },
+        {
+          "zone_id": "BILLING",
+          "zone_name": "Billing Counter",
+          "zone_type": "billing",
+          "cameras": ["CAM_BILLING_01"]
+        }
+      ],
+      "cameras": [
+        {
+          "camera_id": "CAM_ENTRY_01",
+          "description": "Entry/Exit threshold camera",
+          "clip_file": "CAM 1.mp4",
+          "zones_covered": ["ENTRY"],
+          "entry_line": {
+            "start": [0, 400],
+            "end": [1920, 400]
+          },
+          "zone_polygons": {
+            "ENTRY": [[0, 0], [1920, 0], [1920, 1080], [0, 1080]]
+          }
+        },
+        {
+          "camera_id": "CAM_FLOOR_01",
+          "description": "Main floor camera - left section",
+          "clip_file": "CAM 2.mp4",
+          "zones_covered": ["SKINCARE", "MAKEUP", "PERSONAL_CARE"],
+          "zone_polygons": {
+            "SKINCARE": [[0, 0], [640, 0], [640, 1080], [0, 1080]],
+            "MAKEUP": [[640, 0], [1280, 0], [1280, 1080], [640, 1080]],
+            "PERSONAL_CARE": [[1280, 0], [1920, 0], [1920, 1080], [1280, 1080]]
+          }
+        },
+        {
+          "camera_id": "CAM_FLOOR_02",
+          "description": "Main floor camera - right section",
+          "clip_file": "CAM 3.mp4",
+          "zones_covered": ["MAKEUP", "HAIR_CARE", "BATH_BODY"],
+          "zone_polygons": {
+            "MAKEUP": [[0, 0], [640, 0], [640, 1080], [0, 1080]],
+            "HAIR_CARE": [[640, 0], [1280, 0], [1280, 1080], [640, 1080]],
+            "BATH_BODY": [[1280, 0], [1920, 0], [1920, 1080], [1280, 1080]]
+          }
+        },
+        {
+          "camera_id": "CAM_BILLING_01",
+          "description": "Billing counter area camera",
+          "clip_file": "CAM 4.mp4",
+          "zones_covered": ["BILLING"],
+          "zone_polygons": {
+            "BILLING": [[0, 0], [1920, 0], [1920, 1080], [0, 1080]]
+          }
+        },
+        {
+          "camera_id": "CAM_BILLING_02",
+          "description": "Billing counter secondary angle",
+          "clip_file": "CAM 5.mp4",
+          "zones_covered": ["BILLING"],
+          "zone_polygons": {
+            "BILLING": [[0, 0], [1920, 0], [1920, 1080], [0, 1080]]
+          }
+        }
+      ]
+    }
+  ]
+}
