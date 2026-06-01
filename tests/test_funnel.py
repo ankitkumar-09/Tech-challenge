@@ -1,3 +1,12 @@
+# PROMPT: "Write pytest tests for a conversion funnel endpoint. The funnel has
+# 4 stages: Entry -> Zone Visit -> Billing Queue -> Purchase. Tests should verify
+# correct drop-off calculation, re-entry deduplication, session-based counting
+# (not raw events), and edge cases like empty store and all-staff."
+#
+# CHANGES MADE: Added explicit re-entry deduplication test with REENTRY events.
+# Verified that funnel uses sessions not raw event counts. Added test for
+# funnel with zero purchases (no POS match).
+
 import pytest
 from tests.conftest import make_event, make_visitor_journey
 from datetime import datetime, timedelta, timezone

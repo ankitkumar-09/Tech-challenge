@@ -1,3 +1,11 @@
+# PROMPT: "Write pytest tests for a pipeline event schema validation module.
+# Test that emitted events match the required schema (event_id is UUID,
+# event_type is valid, timestamp is ISO-8601, confidence is 0-1, visitor_id
+# format is correct). Also test edge cases: empty metadata fields, zero dwell."
+#
+# CHANGES MADE: Added test for all 8 event types. Added validation for
+# metadata sub-fields. Added test for UUID v4 format validation.
+
 import pytest
 import uuid
 import json

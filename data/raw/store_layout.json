@@ -2,8 +2,6 @@
   "stores": [
     {
       "store_id": "STORE_BLR_002",
-      "store_name": "Brigade_Bangalore",
-      "city": "Bangalore",
       "open_hours": {
         "start": "10:00",
         "end": "22:00"
@@ -11,99 +9,742 @@
       "zones": [
         {
           "zone_id": "ENTRY",
-          "zone_name": "Entry / Exit",
-          "zone_type": "threshold",
-          "cameras": ["CAM_ENTRY_01"]
+          "zone_type": "entry"
         },
         {
-          "zone_id": "SKINCARE",
-          "zone_name": "Skincare Section",
-          "zone_type": "product",
-          "cameras": ["CAM_FLOOR_01"]
+          "zone_id": "BACK_WALL_SKINCARE",
+          "zone_type": "product"
         },
         {
-          "zone_id": "MAKEUP",
-          "zone_name": "Makeup Section",
-          "zone_type": "product",
-          "cameras": ["CAM_FLOOR_01", "CAM_FLOOR_02"]
+          "zone_id": "FRAGRANCE_NAIL",
+          "zone_type": "product"
         },
         {
-          "zone_id": "HAIR_CARE",
-          "zone_name": "Hair Care Section",
-          "zone_type": "product",
-          "cameras": ["CAM_FLOOR_02"]
+          "zone_id": "FOH_MAKEUP",
+          "zone_type": "product"
         },
         {
-          "zone_id": "BATH_BODY",
-          "zone_name": "Bath & Body Section",
-          "zone_type": "product",
-          "cameras": ["CAM_FLOOR_02"]
+          "zone_id": "BOTTOM_WALL_MAKEUP",
+          "zone_type": "product"
         },
         {
-          "zone_id": "PERSONAL_CARE",
-          "zone_name": "Personal Care Section",
-          "zone_type": "product",
-          "cameras": ["CAM_FLOOR_01"]
+          "zone_id": "CASH_COUNTER",
+          "zone_type": "billing"
         },
         {
           "zone_id": "BILLING",
-          "zone_name": "Billing Counter",
-          "zone_type": "billing",
-          "cameras": ["CAM_BILLING_01"]
+          "zone_type": "billing"
         }
       ],
       "cameras": [
         {
           "camera_id": "CAM_ENTRY_01",
-          "description": "Entry/Exit threshold camera",
           "clip_file": "CAM 1.mp4",
-          "zones_covered": ["ENTRY"],
           "entry_line": {
-            "start": [0, 400],
-            "end": [1920, 400]
+            "start": [
+              500,
+              0
+            ],
+            "end": [
+              500,
+              1080
+            ]
           },
           "zone_polygons": {
-            "ENTRY": [[0, 0], [1920, 0], [1920, 1080], [0, 1080]]
+            "ENTRY": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                0
+              ],
+              [
+                500,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "BACK_WALL_SKINCARE": [
+              [
+                500,
+                0
+              ],
+              [
+                1920,
+                0
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                500,
+                300
+              ]
+            ],
+            "FRAGRANCE_NAIL": [
+              [
+                500,
+                300
+              ],
+              [
+                900,
+                300
+              ],
+              [
+                900,
+                900
+              ],
+              [
+                500,
+                900
+              ]
+            ],
+            "FOH_MAKEUP": [
+              [
+                900,
+                300
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                900,
+                900
+              ]
+            ],
+            "BOTTOM_WALL_MAKEUP": [
+              [
+                0,
+                900
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                1920,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "CASH_COUNTER": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ],
+            "BILLING": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ]
           }
         },
         {
           "camera_id": "CAM_FLOOR_01",
-          "description": "Main floor camera - left section",
           "clip_file": "CAM 2.mp4",
-          "zones_covered": ["SKINCARE", "MAKEUP", "PERSONAL_CARE"],
+          "entry_line": {
+            "start": [
+              500,
+              0
+            ],
+            "end": [
+              500,
+              1080
+            ]
+          },
           "zone_polygons": {
-            "SKINCARE": [[0, 0], [640, 0], [640, 1080], [0, 1080]],
-            "MAKEUP": [[640, 0], [1280, 0], [1280, 1080], [640, 1080]],
-            "PERSONAL_CARE": [[1280, 0], [1920, 0], [1920, 1080], [1280, 1080]]
+            "ENTRY": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                0
+              ],
+              [
+                500,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "BACK_WALL_SKINCARE": [
+              [
+                500,
+                0
+              ],
+              [
+                1920,
+                0
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                500,
+                300
+              ]
+            ],
+            "FRAGRANCE_NAIL": [
+              [
+                500,
+                300
+              ],
+              [
+                900,
+                300
+              ],
+              [
+                900,
+                900
+              ],
+              [
+                500,
+                900
+              ]
+            ],
+            "FOH_MAKEUP": [
+              [
+                900,
+                300
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                900,
+                900
+              ]
+            ],
+            "BOTTOM_WALL_MAKEUP": [
+              [
+                0,
+                900
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                1920,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "CASH_COUNTER": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ],
+            "BILLING": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ]
           }
         },
         {
           "camera_id": "CAM_FLOOR_02",
-          "description": "Main floor camera - right section",
           "clip_file": "CAM 3.mp4",
-          "zones_covered": ["MAKEUP", "HAIR_CARE", "BATH_BODY"],
+          "entry_line": {
+            "start": [
+              500,
+              0
+            ],
+            "end": [
+              500,
+              1080
+            ]
+          },
           "zone_polygons": {
-            "MAKEUP": [[0, 0], [640, 0], [640, 1080], [0, 1080]],
-            "HAIR_CARE": [[640, 0], [1280, 0], [1280, 1080], [640, 1080]],
-            "BATH_BODY": [[1280, 0], [1920, 0], [1920, 1080], [1280, 1080]]
+            "ENTRY": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                0
+              ],
+              [
+                500,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "BACK_WALL_SKINCARE": [
+              [
+                500,
+                0
+              ],
+              [
+                1920,
+                0
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                500,
+                300
+              ]
+            ],
+            "FRAGRANCE_NAIL": [
+              [
+                500,
+                300
+              ],
+              [
+                900,
+                300
+              ],
+              [
+                900,
+                900
+              ],
+              [
+                500,
+                900
+              ]
+            ],
+            "FOH_MAKEUP": [
+              [
+                900,
+                300
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                900,
+                900
+              ]
+            ],
+            "BOTTOM_WALL_MAKEUP": [
+              [
+                0,
+                900
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                1920,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "CASH_COUNTER": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ],
+            "BILLING": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ]
           }
         },
         {
           "camera_id": "CAM_BILLING_01",
-          "description": "Billing counter area camera",
           "clip_file": "CAM 4.mp4",
-          "zones_covered": ["BILLING"],
+          "entry_line": {
+            "start": [
+              500,
+              0
+            ],
+            "end": [
+              500,
+              1080
+            ]
+          },
           "zone_polygons": {
-            "BILLING": [[0, 0], [1920, 0], [1920, 1080], [0, 1080]]
+            "ENTRY": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                0
+              ],
+              [
+                500,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "BACK_WALL_SKINCARE": [
+              [
+                500,
+                0
+              ],
+              [
+                1920,
+                0
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                500,
+                300
+              ]
+            ],
+            "FRAGRANCE_NAIL": [
+              [
+                500,
+                300
+              ],
+              [
+                900,
+                300
+              ],
+              [
+                900,
+                900
+              ],
+              [
+                500,
+                900
+              ]
+            ],
+            "FOH_MAKEUP": [
+              [
+                900,
+                300
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                900,
+                900
+              ]
+            ],
+            "BOTTOM_WALL_MAKEUP": [
+              [
+                0,
+                900
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                1920,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "CASH_COUNTER": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ],
+            "BILLING": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ]
           }
         },
         {
           "camera_id": "CAM_BILLING_02",
-          "description": "Billing counter secondary angle",
           "clip_file": "CAM 5.mp4",
-          "zones_covered": ["BILLING"],
+          "entry_line": {
+            "start": [
+              500,
+              0
+            ],
+            "end": [
+              500,
+              1080
+            ]
+          },
           "zone_polygons": {
-            "BILLING": [[0, 0], [1920, 0], [1920, 1080], [0, 1080]]
+            "ENTRY": [
+              [
+                0,
+                0
+              ],
+              [
+                500,
+                0
+              ],
+              [
+                500,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "BACK_WALL_SKINCARE": [
+              [
+                500,
+                0
+              ],
+              [
+                1920,
+                0
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                500,
+                300
+              ]
+            ],
+            "FRAGRANCE_NAIL": [
+              [
+                500,
+                300
+              ],
+              [
+                900,
+                300
+              ],
+              [
+                900,
+                900
+              ],
+              [
+                500,
+                900
+              ]
+            ],
+            "FOH_MAKEUP": [
+              [
+                900,
+                300
+              ],
+              [
+                1920,
+                300
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                900,
+                900
+              ]
+            ],
+            "BOTTOM_WALL_MAKEUP": [
+              [
+                0,
+                900
+              ],
+              [
+                1920,
+                900
+              ],
+              [
+                1920,
+                1080
+              ],
+              [
+                0,
+                1080
+              ]
+            ],
+            "CASH_COUNTER": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ],
+            "BILLING": [
+              [
+                400,
+                100
+              ],
+              [
+                1500,
+                100
+              ],
+              [
+                1500,
+                800
+              ],
+              [
+                400,
+                800
+              ]
+            ]
           }
         }
       ]

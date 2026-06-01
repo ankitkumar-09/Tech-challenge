@@ -157,7 +157,8 @@ class StaffClassifier:
             inputs = self._clip_processor(text=texts, images=img, return_tensors="pt", padding=True)  # type: ignore[misc]
             outputs = self._clip_model(**inputs)  # type: ignore[misc]
             logits = outputs.logits_per_image.softmax(dim=1)
-            staff_prob = float(logits[0][0])
+            # Get probability for "store employee wearing a uniform"
+            staff_prob = logits[0][0].item()
             return (staff_prob > 0.55, staff_prob)
         except Exception:
             return (False, 0.5)

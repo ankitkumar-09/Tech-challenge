@@ -7,7 +7,7 @@ echo "============================================"
 echo ""
 
 # Configuration (override via environment variables)
-CLIPS_DIR="${CLIPS_DIR:-/Users/ankit-s/Desktop/CCTV Footage}"
+CLIPS_DIR="${CLIPS_DIR:-./data/clips}"
 STORE_LAYOUT="${STORE_LAYOUT:-data/raw/store_layout.json}"
 POS_DATA="${POS_DATA:-data/raw/pos_transactions.csv}"
 OUTPUT="${OUTPUT:-data/events/store_events.jsonl}"

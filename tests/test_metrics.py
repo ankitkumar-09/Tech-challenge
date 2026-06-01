@@ -1,3 +1,12 @@
+# PROMPT: "Write pytest tests for a store metrics endpoint (GET /stores/{id}/metrics)
+# that returns unique_visitors, conversion_rate, avg_dwell_by_zone, queue_depth,
+# and abandonment_rate. Test with pre-loaded events. Must handle: zero traffic,
+# all-staff store, and stores with purchases."
+#
+# CHANGES MADE: Added explicit staff exclusion verification. Added test for
+# conversion rate calculation with POS transaction correlation. Changed from
+# mock-based to integration testing with actual event ingestion.
+
 import pytest
 from tests.conftest import make_event, make_visitor_journey
 from datetime import datetime, timedelta, timezone

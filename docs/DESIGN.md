@@ -27,7 +27,8 @@ The pipeline processes each camera clip in sequence:
 1. **Frame Extraction**: Read video at native 15fps, process every 3rd frame (~5fps effective) for performance
 2. **Person Detection**: YOLOv8 nano model (`yolov8n.pt`) with confidence threshold 0.3 — we deliberately use a low threshold to capture borderline detections and flag them via the `confidence` field rather than silently dropping them. We also tuned the Non-Maximum Suppression (NMS) `iou=0.85` threshold to prevent YOLO from aggressively merging highly overlapping bounding boxes during partial occlusion (e.g. customers standing in front of each other).
 3. **Multi-Object Tracking**: BoT-SORT (built into ultralytics) assigns persistent track IDs across frames, handling temporary occlusions
-4. **Zone Classification**: Ray-casting point-in-polygon test against zone polygons defined in `store_layout.json`. Each camera has mapped zones based on its field of view
+4. **Zone Classification**: Ray-casting point-in-polygon test against zone polygons defined in `store_layout.json`. Each camera has mapped zones based on its field of view.
+   *Note: Zone coordinates are derived from the Brigade Road store architectural drawing (April 2026 current layout, dimensions in mm). The CASH_COUNTER zone maps directly to the billing area visible in the CCTV footage.*
 5. **Staff Classification**: HSV color histogram analysis of person crops focused on torso region, combined with positional heuristics (person consistently behind billing counter = likely staff)
 6. **Re-Identification**: HSV color histogram embeddings (40-dimensional vectors) with cosine similarity matching against a gallery of previously exited visitors. Threshold: 0.65. This catches re-entry cases without requiring heavyweight deep ReID models
 7. **Event Emission**: Structured events written to JSONL and optionally POSTed to the API in batches of 50
@@ -132,3 +133,7 @@ AI strongly recommended CLIP zero-shot classification for staff detection. I agr
 - **Integration tests**: Full API endpoint testing via httpx AsyncClient against in-memory DuckDB
 - **Coverage target**: >70% statement coverage
 - **Edge cases tested**: Idempotency, partial batch success, zero-traffic stores, stale feed detection
+
+## 4. Multi-Camera Limitations (Cross-Camera Re-ID)
+
+Each camera clip runs a separate `VisitorTracker` instance. Re-ID via HSV embedding matching only operates within a single clip session — cross-camera deduplication is not currently implemented. A person visible simultaneously on the entry camera and floor camera could generate sessions in both. At a single-store scale this is an accepted limitation; production deployments would need a centralized cross-camera Re-ID service using shared embedding galleries and camera topological graphs.

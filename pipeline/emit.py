@@ -70,6 +70,11 @@ class EventEmitter:
 
         # Ensure output directory exists
         self.output_path.parent.mkdir(parents=True, exist_ok=True)
+        self._fh = open(self.output_path, "a")
+
+    def __del__(self) -> None:
+        if hasattr(self, "_fh") and self._fh:
+            self._fh.close()
 
     # ---- sequence tracking -----------------------------------------------
 
@@ -147,8 +152,7 @@ class EventEmitter:
 
     def _write_jsonl(self, event: Dict[str, Any]) -> None:
         try:
-            with open(self.output_path, "a") as fh:
-                fh.write(json.dumps(event, default=str) + "\n")
+            self._fh.write(json.dumps(event, default=str) + "\n")
         except OSError as exc:
             logger.error("Failed to write event to %s: %s", self.output_path, exc)
 
@@ -204,9 +208,11 @@ class EventEmitter:
                 self._batch = batch_to_send + self._batch
 
     def flush(self) -> None:
-        """Flush any remaining buffered events to the API."""
+        """Flush any remaining buffered events to the API and disk."""
         with self._lock:
             self._flush_batch()
+            if hasattr(self, "_fh") and self._fh:
+                self._fh.flush()
 
     # ---- convenience helpers ---------------------------------------------
 

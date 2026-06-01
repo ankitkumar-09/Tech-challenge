@@ -1,3 +1,12 @@
+# PROMPT: "Write pytest tests for a heatmap endpoint (GET /stores/{id}/heatmap)
+# that returns zone visit frequency, average dwell, intensity normalized 0-100,
+# and data_confidence flag. Test with zones that have visits, empty zones,
+# and stores with fewer than 20 sessions."
+#
+# CHANGES MADE: Added explicit normalization verification (highest zone = 100).
+# Added data_confidence test with low session count. Verified response against
+# our HeatmapResponse Pydantic model.
+
 import pytest
 from tests.conftest import make_event, make_visitor_journey
 from datetime import datetime, timedelta, timezone

@@ -56,6 +56,6 @@ def transform(input_path: str, output_path: str):
 
 
 if __name__ == "__main__":
-    input_csv = sys.argv[1] if len(sys.argv) > 1 else "/Users/ankit-s/Desktop/Brigade_Bangalore_10_April_26 (1)bc6219c.csv"
+    input_csv = sys.argv[1] if len(sys.argv) > 1 else "raw_pos_data.csv"
     output_csv = sys.argv[2] if len(sys.argv) > 2 else "data/raw/pos_transactions.csv"
     transform(input_csv, output_csv)

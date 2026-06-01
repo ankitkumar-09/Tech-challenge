@@ -44,17 +44,11 @@ _EMBED_DIM = _EMBED_BINS_H + _EMBED_BINS_S + _EMBED_BINS_V  # 40
 # Visitor ID generator
 # ---------------------------------------------------------------------------
 
-_visitor_counter = 0
-
+import uuid
 
 def generate_visitor_id() -> str:
     """Generate a visitor ID in the format ``VIS_`` + 6 hex characters."""
-    global _visitor_counter
-    _visitor_counter += 1
-    hex_part = format(
-        (int(time.time() * 1000) + _visitor_counter) & 0xFFFFFF, "06x"
-    )
-    return f"VIS_{hex_part}"
+    return f"VIS_{uuid.uuid4().hex[:6]}"
 
 
 # ---------------------------------------------------------------------------
@@ -293,6 +287,7 @@ class VisitorTracker:
         zone_id = self.zone_manager.get_zone(camera_id, cx, cy)
 
         # Update last-seen
+        is_new_track = track_id not in self._last_seen
         self._last_seen[track_id] = frame_number
 
         # ------------------------------------------------------------------
@@ -345,10 +340,10 @@ class VisitorTracker:
 
                 # Check entry line crossing for formal ENTRY event
                 detector = self._get_entry_detector(camera_id)
-                crossing = detector.update(track_id, cx, cy)
+                crossing_new = detector.update(track_id, cx, cy)
 
                 # Emit ENTRY if crossing detected or if this camera covers the entry zone
-                if crossing == "ENTRY" or self.zone_manager.is_in_entry_zone(camera_id, cx, cy):
+                if crossing_new == "ENTRY" or self.zone_manager.is_in_entry_zone(camera_id, cx, cy):
                     ev = self.emitter.emit_entry(
                         store_id=self.store_id,
                         camera_id=camera_id,
@@ -376,8 +371,10 @@ class VisitorTracker:
         # ------------------------------------------------------------------
         # C. Entry line crossing (for existing tracks)
         # ------------------------------------------------------------------
-        detector = self._get_entry_detector(camera_id)
-        crossing = detector.update(track_id, cx, cy)
+        crossing = None
+        if not is_new_track:
+            detector = self._get_entry_detector(camera_id)
+            crossing = detector.update(track_id, cx, cy)
         if crossing == "ENTRY" and not any(
             e.get("event_type") == "ENTRY" for e in session.events
         ):
@@ -605,7 +602,8 @@ class VisitorTracker:
             return events
 
         # Check if there's a POS transaction near the billing time window
-        if not self._has_pos_near(timestamp, _QUEUE_ABANDON_WINDOW_S):
+        ref_time = session.billing_enter_time or timestamp
+        if not self._has_pos_near(ref_time, _QUEUE_ABANDON_WINDOW_S):
             ev = self.emitter.emit_queue_abandon(
                 store_id=self.store_id,
                 camera_id=camera_id,

@@ -192,13 +192,13 @@ class ZoneManager:
         This is a simple lookup – extend as needed.
         """
         _mapping = {
-            "SKINCARE": "MOISTURISER",
-            "MAKEUP": "COSMETICS",
-            "HAIR_CARE": "SHAMPOO",
-            "BATH_BODY": "BODY_WASH",
-            "PERSONAL_CARE": "DEODORANT",
-            "BILLING": "CHECKOUT",
-            "ENTRY": None,
+            "BACK_WALL_SKINCARE":  "SKINCARE",
+            "FOH_MAKEUP":          "MAKEUP",
+            "BOTTOM_WALL_MAKEUP":  "MAKEUP",
+            "FRAGRANCE_NAIL":      "FRAGRANCE",
+            "CASH_COUNTER":        "CHECKOUT",
+            "BILLING":             "CHECKOUT",
+            "ENTRY":               None,
         }
         return _mapping.get(zone_id or "")
 

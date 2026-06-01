@@ -12,6 +12,7 @@ venv/
 htmlcov/
 .pytest_cache/
 .env
+:memory:
 
 # MacOS Junk
 .DS_Store
@@ -23,3 +24,5 @@ yolov8n.pt
 # Generated Pipeline Data
 data/events/*.jsonl
 runs/
+data/clips/*.mp4
+data/clips/*.mp4

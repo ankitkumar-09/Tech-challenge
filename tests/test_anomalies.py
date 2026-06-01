@@ -1,3 +1,12 @@
+# PROMPT: "Write pytest tests for anomaly detection endpoints: queue spike
+# (BILLING_QUEUE_SPIKE), conversion drop (CONVERSION_DROP), and dead zone
+# (DEAD_ZONE). Each anomaly has severity (INFO/WARN/CRITICAL) and
+# suggested_action. Test the response structure and anomaly triggering conditions."
+#
+# CHANGES MADE: Made the test data generation more explicit with precise
+# timestamps. Added test for no anomalies scenario. Added test for multiple
+# simultaneous anomalies.
+
 import pytest
 from tests.conftest import make_event
 from datetime import datetime, timedelta, timezone

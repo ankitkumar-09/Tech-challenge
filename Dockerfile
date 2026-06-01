@@ -21,15 +21,15 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/* && \
     useradd -m -r appuser
 
-COPY --from=builder /root/.local /root/.local
+COPY --from=builder --chown=appuser:appuser /root/.local /home/appuser/.local
 
 # Copy application code
-COPY app/ ./app/
-COPY data/ ./data/
-COPY pipeline/ ./pipeline/
-COPY dashboard/ ./dashboard/
+COPY --chown=appuser:appuser app/ ./app/
+COPY --chown=appuser:appuser data/ ./data/
+COPY --chown=appuser:appuser pipeline/ ./pipeline/
+COPY --chown=appuser:appuser dashboard/ ./dashboard/
 
-ENV PATH=/root/.local/bin:$PATH \
+ENV PATH=/home/appuser/.local/bin:$PATH \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     ENV=production \
@@ -39,6 +39,8 @@ EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
     CMD curl -f http://localhost:8000/health || exit 1
+
+USER appuser
 
 # Use gunicorn with uvicorn workers for production
 CMD ["python", "-m", "gunicorn", "app.main:app", \

@@ -55,13 +55,14 @@ async def ingest_events(batch: EventBatch, request: Request) -> IngestResult:
                 for event in valid_events:
                     try:
                         metadata_json = json.dumps(event.metadata.model_dump())
-                        conn.execute(
+                        res = conn.execute(
                             """
                             INSERT OR IGNORE INTO events
                                 (event_id, store_id, camera_id, visitor_id,
                                  event_type, timestamp, zone_id, dwell_ms,
                                  is_staff, confidence, metadata, ingested_at)
                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            RETURNING 1
                             """,
                             [
                                 event.event_id,
@@ -77,9 +78,11 @@ async def ingest_events(batch: EventBatch, request: Request) -> IngestResult:
                                 metadata_json,
                                 datetime.now(timezone.utc),
                             ],
-                        )
+                        ).fetchone()
+                        
                         # Check if row was actually inserted (not a dupe)
-                        accepted += 1
+                        if res is not None:
+                            accepted += 1
                     except Exception as row_err:
                         rejected += 1
                         errors.append(

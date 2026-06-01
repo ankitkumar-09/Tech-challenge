@@ -1,3 +1,16 @@
+# PROMPT: "Generate pytest fixtures for a FastAPI Store Intelligence API that uses
+# DuckDB as an embedded database. I need: an in-memory DuckDB test database,
+# an async test client using httpx ASGITransport, sample event data covering
+# all 8 event types, and a fixture that pre-loads POS transactions.
+# The API uses structlog and has endpoints for ingestion, metrics, funnel,
+# heatmap, anomalies, and health."
+#
+# CHANGES MADE: Adapted the fixture to match our actual app structure. Added
+# edge case fixtures (empty store, all-staff, zero purchases, re-entry scenario).
+# Changed DuckDB init to use our actual schema. Added event factory helper
+# for generating test events with randomized but valid data.
+# Fixed client fixture to properly initialize the database via app lifespan.
+
 import os
 import sys
 import json

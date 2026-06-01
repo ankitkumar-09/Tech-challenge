@@ -91,7 +91,8 @@ async def get_anomalies(store_id: str) -> AnomalyResponse:
         # Today's conversion rate vs historical average
         today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
 
-        # Historical average conversion rate (all time)
+        # Historical average conversion rate (last 7 days)
+        seven_days_ago = today_start - timedelta(days=7)
         hist_entry = conn.execute(
             """
             SELECT COUNT(DISTINCT visitor_id)
@@ -99,9 +100,10 @@ async def get_anomalies(store_id: str) -> AnomalyResponse:
             WHERE store_id = ?
               AND event_type = 'ENTRY'
               AND is_staff = false
+              AND timestamp >= ?
               AND timestamp < ?
             """,
-            [store_id, today_start],
+            [store_id, seven_days_ago, today_start],
         ).fetchone()
         hist_entry_count = hist_entry[0] if hist_entry else 0
 
@@ -110,9 +112,10 @@ async def get_anomalies(store_id: str) -> AnomalyResponse:
             SELECT COUNT(DISTINCT p.transaction_id)
             FROM pos_transactions p
             WHERE p.store_id = ?
+              AND p.timestamp >= ?
               AND p.timestamp < ?
             """,
-            [store_id, today_start],
+            [store_id, seven_days_ago, today_start],
         ).fetchone()
         hist_purchase_count = hist_purchases[0] if hist_purchases else 0
 
@@ -188,46 +191,57 @@ async def get_anomalies(store_id: str) -> AnomalyResponse:
             is_open = open_h <= current_hour < close_h
 
             if is_open:
-                cutoff = now - timedelta(minutes=DEAD_ZONE_MINUTES)
+                # Guard: Only run dead zone check if the store has had any traffic today
+                any_traffic = conn.execute(
+                    """
+                    SELECT COUNT(*) FROM events 
+                    WHERE store_id = ? AND event_type = 'ENTRY' AND is_staff = false
+                      AND timestamp >= ?
+                    """,
+                    [store_id, today_start]
+                ).fetchone()
+                
+                if any_traffic and any_traffic[0] > 0:
+                    cutoff = now - timedelta(minutes=DEAD_ZONE_MINUTES)
 
-                # Get all known zones from layout
-                known_zones = [z["zone_id"] for z in layout.get("zones", []) if z.get("zone_type") == "product"]
+                    # Get all known zones from layout
+                    known_zones = [z["zone_id"] for z in layout.get("zones", []) if z.get("zone_type") == "product"]
 
-                for zone_id in known_zones:
-                    recent = conn.execute(
-                        """
-                        SELECT COUNT(*)
-                        FROM events
-                        WHERE store_id = ?
-                          AND zone_id = ?
-                          AND event_type = 'ZONE_ENTER'
-                          AND timestamp >= ?
-                        """,
-                        [store_id, zone_id, cutoff],
-                    ).fetchone()
-                    zone_visits = recent[0] if recent else 0
+                    for zone_id in known_zones:
+                        recent = conn.execute(
+                            """
+                            SELECT COUNT(*)
+                            FROM events
+                            WHERE store_id = ?
+                              AND zone_id = ?
+                              AND event_type = 'ZONE_ENTER'
+                              AND timestamp >= ?
+                            """,
+                            [store_id, zone_id, cutoff],
+                        ).fetchone()
+                        zone_visits = recent[0] if recent else 0
 
-                    if zone_visits == 0:
-                        anomalies.append(
-                            Anomaly(
-                                anomaly_id=str(uuid.uuid4()),
-                                anomaly_type="DEAD_ZONE",
-                                severity="INFO",
-                                detected_at=now,
-                                description=(
-                                    f"Zone '{zone_id}' has received no visits "
-                                    f"in the last {DEAD_ZONE_MINUTES} minutes during open hours"
-                                ),
-                                suggested_action=(
-                                    f"Check if zone '{zone_id}' signage is visible, "
-                                    f"consider promotional displays or staff assistance"
-                                ),
-                                metadata={
-                                    "zone_id": zone_id,
-                                    "minutes_without_traffic": DEAD_ZONE_MINUTES,
-                                },
+                        if zone_visits == 0:
+                            anomalies.append(
+                                Anomaly(
+                                    anomaly_id=str(uuid.uuid4()),
+                                    anomaly_type="DEAD_ZONE",
+                                    severity="INFO",
+                                    detected_at=now,
+                                    description=(
+                                        f"Zone '{zone_id}' has received no visits "
+                                        f"in the last {DEAD_ZONE_MINUTES} minutes during open hours"
+                                    ),
+                                    suggested_action=(
+                                        f"Check if zone '{zone_id}' signage is visible, "
+                                        f"consider promotional displays or staff assistance"
+                                    ),
+                                    metadata={
+                                        "zone_id": zone_id,
+                                        "minutes_without_traffic": DEAD_ZONE_MINUTES,
+                                    },
+                                )
                             )
-                        )
 
         conn.close()
 

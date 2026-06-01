@@ -1,3 +1,12 @@
+# PROMPT: "Write pytest tests for a health endpoint (GET /health) that returns
+# service status, uptime, last event timestamps per store, and STALE_FEED
+# warnings. Also test that database unavailability returns HTTP 503 with
+# a structured JSON body."
+#
+# CHANGES MADE: Added test for STALE_FEED warning detection. Added test
+# verifying no raw stack traces in error responses. Made status checks
+# match our actual HealthResponse model.
+
 import pytest
 from tests.conftest import make_event
 from datetime import datetime, timezone

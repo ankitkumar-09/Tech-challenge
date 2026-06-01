@@ -1,3 +1,13 @@
+# PROMPT: "Write pytest tests for a FastAPI event ingestion endpoint (POST /events/ingest).
+# Test cases: valid batch ingestion, idempotency (duplicate event_id), partial success
+# (mix of valid/invalid events), batch size limit (500), malformed event rejection,
+# and schema validation. The endpoint accepts EventBatch and returns IngestResult
+# with accepted/rejected counts."
+#
+# CHANGES MADE: Adapted to our actual Pydantic models and DuckDB schema. Added
+# test for concurrent duplicate submission. Strengthened assertions on error
+# response structure. Added test for empty batch edge case.
+
 import pytest
 import uuid
 from tests.conftest import make_event

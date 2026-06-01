@@ -354,7 +354,7 @@ def process_all_clips(
     # Determine clip start times
     # Default: use earliest POS timestamp minus 2 hours as base
     if pos_timestamps:
-        base_time = pos_timestamps[0] - timedelta(hours=2)
+        base_time = pos_timestamps[0] - timedelta(hours=1)
     else:
         base_time = datetime(2026, 4, 10, 10, 0, 0, tzinfo=timezone.utc)
 
@@ -419,7 +419,7 @@ def main():
     )
     parser.add_argument(
         "--clips-dir",
-        default=os.environ.get("CLIPS_DIR", "/Users/ankit-s/Desktop/CCTV Footage"),
+        default=os.environ.get("CLIPS_DIR", "./data/clips"),
         help="Directory containing CCTV clip files",
     )
     parser.add_argument(

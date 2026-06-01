@@ -19,7 +19,13 @@ docker compose up --build -d
 # 4. Verify it's running
 curl http://localhost:8000/health
 
-# 5. Run the detection pipeline (requires Python + deps locally)
+# 5. Provide the CCTV Footage
+# Copy your provided CCTV MP4 files into the data/clips/ directory.
+# Ensure they are named: CAM 1.mp4, CAM 2.mp4, CAM 3.mp4, CAM 4.mp4, CAM 5.mp4
+mkdir -p data/clips
+# (Copy your files here)
+
+# 6. Run the detection pipeline (requires Python + deps locally)
 pip install -r requirements.txt
 bash pipeline/run.sh
 ```
@@ -45,7 +51,7 @@ CCTV Clips → Detection Pipeline → Event Stream (.jsonl) → Intelligence API
 ### Prerequisites
 
 - Python 3.11+
-- CCTV clips in a directory (default: `/Users/ankit-s/Desktop/CCTV Footage/`)
+- CCTV clips in a directory (default: `./data/clips`)
 
 ### Install Dependencies
 
@@ -236,4 +242,3 @@ store-intelligence/
 **Offline Store Conversion Rate** = Visitors who purchased ÷ Total unique visitors
 
 Every component in this pipeline either improves the accuracy of this number (detection layer) or makes it actionable (API layer).
-# Tech-challenge
